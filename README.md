@@ -1,16 +1,34 @@
-# Growing Legs
+# Growing Legs: one model for any robot body
 
-One model that writes a new controller for a robot whose body has changed, even while the robot is running.
+Today a new robot usually needs its own controller, trained from zero. I am trying to build one model that has learned from
+many robots and can write a working controller for a new body straight away.
 
 **Follow it live: [taruntomar122.github.io/growing-legs](https://taruntomar122.github.io/growing-legs/)**
 
 [![The orange robot keeps running while its hind legs grow, and the grey robot falls behind](docs/media/growing-legs.gif)](https://taruntomar122.github.io/growing-legs/)
 
-The hind legs of both robots grow from 60% to 140% of their normal length while they sprint. The orange robot gets a new
+**What works today.** The hind legs of both robots grow from 60% to 140% of their normal length while they sprint. The orange robot gets a new
 controller from the model at every 1% of length. The grey robot keeps the controller it started with. The movement comes
 from a physics simulation, and the look is added afterwards in Blender.
 
-## Best result
+## Where it is now (16 Dec 2026)
+
+The goal: give the model any controller and a description of any body. It writes a controller that makes the new body do the
+same thing, in the same way, with no new training. I split that into five steps, from easy to hard.
+
+| Step | Status |
+|---|---|
+| 1. Robots it has trained on | ✅ Works. It scores as well as specialists trained for each task. |
+| 2. The same robot in a new size | ✅ Works on HalfCheetah and Walker. On Ant, copying is still better. |
+| 3. A body that changes while it runs | ✅ Works on HalfCheetah. The Walker still falls in about half of the runs or more. |
+| 4. Keeping the way a robot moves | 🔄 **I am here.** It writes a good runner, but loses what was special about the one it read. |
+| 5. A kind of robot it has never seen | ❌ Does not work yet. The best version reached less than 10% of a specialist's score. |
+
+**What I am trying right now:** I am training 72 controllers in matched pairs. The two in a pair run at the same speed but
+should move in different styles. If the styles really separate, the next test is whether the model can carry one of them to
+another robot.
+
+## Best result so far
 
 | | Orange: controller rewritten | Grey: controller frozen |
 |---|---|---|
@@ -81,21 +99,13 @@ uv run python scripts/train_multibody_v3_rl.py --base-ckpt runs/imitation --zoo-
 | `src/policy_codec/` | The model, the robots and the training code |
 | `scripts/` | Training and testing from the command line |
 | `results/` | Raw results |
-| `film/` | The Blender scene for the video |
+| `film/` | The Blender scenes for the videos |
 | `docs/` | The project page |
 
-## Where it stands (16 Dec 2026)
+## Limits
 
-| Goal | Status |
-|---|---|
-| Write controllers for body sizes it never saw | ✅ Works on HalfCheetah and Walker. On Ant, copying is still better. |
-| Keep running while the body changes | ✅ Works on HalfCheetah. The Walker still falls in about half of the runs or more. |
-| Train controllers with clearly different styles | 🔄 Training now |
-| Carry one robot's style over to another | ❌ Not working yet |
-| Write controllers for new kinds of robot | ❌ Not working yet. The best version reached less than 10% of a specialist's score. |
-
-Everything here is in simulation. HalfCheetah and Walker can only move in a flat plane, so they cannot fall sideways. The film
-draws each HalfCheetah leg as a left and right pair.
+Everything here is in simulation. HalfCheetah and Walker can only move in a flat plane, so they cannot fall sideways. The films
+draw each HalfCheetah leg as a left and right pair.
 
 ## More
 

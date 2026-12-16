@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Growing Legs</title>
-<meta name="description" content="One model that writes a new controller for a robot whose body has changed. How it works, how it is trained, what fails, and the latest updates.">
-<meta property="og:title" content="Growing Legs">
-<meta property="og:description" content="One model that writes a new controller for a robot whose body has changed, even while it is running.">
+<title>Growing Legs: one model for any robot body</title>
+<meta name="description" content="Building one model that can write a working controller for any robot body. The goal, where it is now, what fails, and the latest updates.">
+<meta property="og:title" content="Growing Legs: one model for any robot body">
+<meta property="og:description" content="Building one model that can write a working controller for any robot body. Today it keeps a robot running while its legs grow.">
 <meta property="og:image" content="https://taruntomar122.github.io/growing-legs/media/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,18 @@ ul.plain{margin:0 0 1.2rem 1.3rem} ul.plain li{margin:.35rem 0}
 .fact{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem}
 .fact .big{font-family:var(--display);font-weight:600;font-size:2.1rem;line-height:1.1;color:var(--accent)}
 .fact .what{font-size:1.02rem;color:var(--soft);line-height:1.35;margin-top:.2rem}
+.kicker{color:var(--accent);font-weight:600;font-size:1.1rem;margin-bottom:.6rem}
+.box{border:1px solid var(--border);border-left:5px solid var(--accent);background:var(--panel);border-radius:6px;padding:1rem 1.3rem;margin:1.4rem 0}
+.box p{margin:0}
+.road{list-style:none;counter-reset:s;margin:1.6rem 0}
+.road li{counter-increment:s;position:relative;padding:0 0 1.5rem 3.6rem}
+.road li::before{content:counter(s);position:absolute;left:0;top:0;width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:1.1rem;line-height:1;background:var(--bg);border:2px solid #cfc6b8;color:var(--muted);z-index:1}
+.road li:not(:last-child)::after{content:"";position:absolute;left:calc(1.15rem - 1px);top:2.3rem;bottom:0;width:2px;background:#cfc6b8}
+.road li.done::before{background:var(--good);border-color:var(--good-b);color:#2d5a24} .road li.done::after{background:var(--good-b)}
+.road li.here::before{background:var(--ours);border-color:var(--ours);color:#fff}
+.road li>div{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;min-height:2.3rem;margin-bottom:.2rem}
+.road h3{margin:0;color:var(--ink);font-size:1.6rem} .road p{margin:0;color:var(--soft)}
+.body{margin:1.6rem 0} .body h4{font-size:1.15rem;font-weight:600;margin-bottom:.4rem} .body h4 span{font-weight:400;color:var(--muted)}
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:1.4rem 0 1.8rem}
 .flow>div{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:.9rem 1rem;line-height:1.4;font-size:1.02rem;color:var(--soft)}
 .flow>div b{display:block;font-family:var(--display);font-size:1.4rem;color:var(--ink);line-height:1.2;margin-bottom:.3rem}
@@ -96,14 +108,15 @@ footer{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--border);fon
 <body>
 <main class="page">
 <header class="top">
-  <h1>Growing Legs</h1>
-  <p class="sub">One model that writes a new controller for a robot whose body has changed, even while the robot is running.</p>
-  <p class="links"><a href="https://github.com/TarunTomar122/growing-legs">Code and model on GitHub</a> &nbsp;·&nbsp; <a href="#updates">Latest updates</a></p>
+  <p class="kicker">Growing Legs, an open project since 9 December 2026</p>
+  <h1>One model for any robot body</h1>
+  <p class="sub">Today a new robot usually needs its own controller, trained from zero. I am trying to build one model that has learned from many robots and can write a working controller for a new body straight away.</p>
+  <p class="links"><a href="#where">Where it is now</a> &nbsp;·&nbsp; <a href="#updates">Latest updates</a> &nbsp;·&nbsp; <a href="https://github.com/TarunTomar122/growing-legs">Code and model</a></p>
 </header>
 
 <figure class="wide">
   <video src="media/growing-legs.mp4" poster="media/poster.jpg" autoplay muted loop playsinline controls></video>
-  <figcaption>The hind legs of both robots grow from 60% to 140% of their normal length while they sprint. The orange robot gets a new controller from the model at every 1% of length. The grey robot keeps the controller it started with. The movement comes from a physics simulation, and the look is added afterwards in Blender.</figcaption>
+  <figcaption><b>What works today.</b> The hind legs of both robots grow from 60% to 140% of their normal length while they sprint. The orange robot gets a new controller from the model at every 1% of length. The grey robot keeps the controller it started with. The movement comes from a physics simulation, and the look is added afterwards in Blender.</figcaption>
 </figure>
 
 <div class="facts">
@@ -114,54 +127,46 @@ footer{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--border);fon
 </div>
 
 <nav class="toc" aria-label="Contents"><ol>
-  <li><a href="#goal">The goal</a></li>
+  <li><a href="#goal">The big goal</a></li>
+  <li><a href="#where">Where it is now</a></li>
+  <li><a href="#now">What I am trying right now</a></li>
+  <li><a href="#results">Best result so far</a></li>
   <li><a href="#how">How it works</a></li>
   <li><a href="#training">How it is trained</a></li>
-  <li><a href="#results">Results on sizes it never saw</a></li>
-  <li><a href="#limits">What does not work yet</a></li>
-  <li><a href="#now">What I am doing now</a></li>
+  <li><a href="#limits">Known limits</a></li>
   <li><a href="#run">Run it yourself</a></li>
   <li><a href="#updates">Latest updates</a></li>
 </ol></nav>
 
 <section id="goal">
-  <h2><span class="n">1</span>The goal</h2>
-  <p>A robot's controller is a small neural network. It reads the robot's joints and speed, and decides how hard to push each motor. Normally you train one controller for one body. When the body changes, you train again.</p>
-  <p>I want one model that has seen many controllers and many bodies. You give it a controller and a description of a new body, and it writes a working controller for that body straight away, with no new training.</p>
-  <p>Changing the size of a robot already works, and that is what the video shows. Moving to a completely different robot does not work yet.</p>
+  <h2><span class="n">1</span>The big goal</h2>
+  <p>A robot's controller is a small neural network. It reads the robot's joints and speed, and decides how hard to push each motor. It only fits the body it was trained on. Make the legs longer, add a leg or switch to another robot, and you have to train again.</p>
+  <p>Language models changed this for text, because one model learned from everything and can now be used for almost any task. I want to find out if the same can work for robot controllers.</p>
+  <div class="box"><p><b>The goal:</b> give the model any controller and a description of any body. It writes a controller that makes the new body do the same thing, in the same way, with no new training.</p></div>
 </section>
 
-<section id="how">
-  <h2><span class="n">2</span>How it works</h2>
-  <div class="flow">
-    <div><b>Read</b>The model looks at what a controller would do in 64 test situations.</div><span aria-hidden="true">→</span>
-    <div><b>Squeeze</b>It turns the answers into a short code of 24 numbers.</div><span aria-hidden="true">→</span>
-    <div><b>Write</b>It takes the code and a description of a body, and writes every weight of a new controller.</div>
-  </div>
-  <p>The test situations are made-up joint positions and speeds, so no simulation is needed to read a controller. The body description lists the robot's parts, how long and heavy they are, and how they are connected.</p>
-  <p>In the video, the code of 24 numbers is computed once and never changes. Only the body description changes as the legs grow. The model has about 1.3 million parameters, and the whole file is 5 MB.</p>
+<section id="where">
+  <h2><span class="n">2</span>Where it is now</h2>
+  <p>I split the goal into five steps, from easy to hard. The first three work, at least on some robots. I am on step four.</p>
+  <ol class="road">
+    <li class="done"><div><h3>Robots it has trained on</h3><span class="status done">Works</span></div><p>On three robots, the controllers it writes score as well as specialists trained for each task.</p></li>
+    <li class="done"><div><h3>The same robot in a new size</h3><span class="status done">Works on two of three robots</span></div><p>On sizes it never practised on, it scores 113% and 94% of a specialist trained for exactly that size. On the four-legged Ant, copying a controller from a nearby size is still better.</p></li>
+    <li class="done"><div><h3>A body that changes while it runs</h3><span class="status done">Works on one robot</span></div><p>This is the video at the top. It works on HalfCheetah. The Walker still falls in about half of the runs or more.</p></li>
+    <li class="here"><div><h3>Keeping the way a robot moves</h3><span class="status work">I am here</span></div><p>The model writes a good runner, but it loses what was special about the one it read. Two robots can run at the same speed and still move very differently, and I want that to carry over.</p></li>
+    <li><div><h3>A kind of robot it has never seen</h3><span class="status no">Does not work yet</span></div><p>This is the big one. The best version so far reached less than 10% of a specialist's score.</p></li>
+  </ol>
 </section>
 
-<section id="training">
-  <h2><span class="n">3</span>How it is trained</h2>
-  <p>Training has three steps. All of it happens in a physics simulator called MuJoCo.</p>
-  <h3>Step 1: train normal controllers to learn from</h3>
-  <p>I trained controllers the usual way, with reinforcement learning. There are three robots, three sizes of each, and six tasks: normal running, running on ice, running on a floor with high grip, running uphill, running backwards and saving energy. Each was trained twice from a different random start, which makes 108. Of those, 103 were good enough to use.</p>
-  <figure class="wide">
-    <img src="media/bodies.png" width="1680" height="1020" loading="lazy" alt="HalfCheetah, Walker and Ant robots, each drawn at 80, 100 and 120 percent size">
-    <div class="sizes"><span>80%</span><span>100%</span><span>120%</span></div>
-    <figcaption>The bodies used in step 1. From top to bottom: HalfCheetah, where the hind leg changes length, Walker, where both legs change, and Ant, where the lower part of every leg changes.</figcaption>
-  </figure>
-  <h3>Step 2: learn to imitate them</h3>
-  <p>The reader and the writer are trained together for 30,000 steps. The model reads a controller, writes its own version, and is corrected when the two would push the motors differently. It also practises going from one robot to another, for example by reading an Ant controller that runs uphill and writing a Walker controller that runs uphill. Controllers for the same task are pushed towards similar codes, even when they come from different robots.</p>
-  <p>This was not enough on its own. On a body size it had not seen, it reached only 32% of the score of a specialist.</p>
-  <h3>Step 3: let it practise</h3>
-  <p>Now the reader is frozen and the writer practises. It writes controllers, they run in simulation, and it is rewarded for how well they do. It is the same kind of reinforcement learning as in step 1, but what gets trained is the model that writes the controllers.</p>
-  <p>It practised on 12 sizes of each robot, between 75% and 125%, for 750 rounds and about 184 million simulated control steps. Nobody trained a controller for most of those sizes, so there was nothing to imitate. I kept all sizes around 90%, and everything above 125%, out of practice so I could test on them.</p>
+<section id="now">
+  <h2><span class="n">3</span>What I am trying right now</h2>
+  <p><b>The question:</b> can the model carry a way of moving from one robot to another, and not just the task?</p>
+  <p><b>What I already tried:</b> working out how a robot moves from the numbers inside its controller. It did not work. I set the pass mark at 0.20 before the test, and it scored 0.08.</p>
+  <p><b>What is running now:</b> to test this properly, I need controllers that clearly move differently. I am training 72 of them on three robots, in matched pairs. The two in a pair run at the same speed and height, but I ask them to lean differently, take different steps or lift their feet differently.</p>
+  <p><b>What comes next:</b> if the pairs really do move differently, the next test is whether the model can carry one of those styles to another robot. The result goes in the <a href="#updates">updates</a>, whether it works or not.</p>
 </section>
 
 <section id="results">
-  <h2><span class="n">4</span>Results on sizes it never saw</h2>
+  <h2><span class="n">4</span>Best result so far: sizes it never saw</h2>
   <p>The test sizes are 90%, which falls in a gap it never practised on, and 130%, which is larger than anything it practised on. A score of 100% means the robot does as well as a specialist trained for exactly that body. A score of 0% means it does no better than a robot with its motors off.</p>
   <p>The fair comparison is the simple trick anyone could use: take a controller trained for a nearby size of the same robot and copy it over.</p>
   <div class="chart wide" role="group" aria-label="Scores of the model and of a copied controller on two unseen sizes">
@@ -195,34 +200,47 @@ footer{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--border);fon
   </figure>
 </section>
 
+<section id="how">
+  <h2><span class="n">5</span>How it works</h2>
+  <div class="flow">
+    <div><b>Read</b>The model looks at what a controller would do in 64 test situations.</div><span aria-hidden="true">→</span>
+    <div><b>Squeeze</b>It turns the answers into a short code of 24 numbers.</div><span aria-hidden="true">→</span>
+    <div><b>Write</b>It takes the code and a description of a body, and writes every weight of a new controller.</div>
+  </div>
+  <p>The test situations are made-up joint positions and speeds, so no simulation is needed to read a controller. The body description lists the robot's parts, how long and heavy they are, and how they are connected.</p>
+  <p>In the video, the code of 24 numbers is computed once and never changes. Only the body description changes as the legs grow. The model has about 1.3 million parameters, and the whole file is 5 MB.</p>
+</section>
+
+<section id="training">
+  <h2><span class="n">6</span>How it is trained</h2>
+  <p>Training has three steps. All of it happens in a physics simulator called MuJoCo.</p>
+  <h3>Step 1: train normal controllers to learn from</h3>
+  <p>I trained controllers the usual way, with reinforcement learning. There are three robots, three sizes of each, and six tasks: normal running, running on ice, running on a floor with high grip, running uphill, running backwards and saving energy. Each was trained twice from a different random start, which makes 108. Of those, 103 were good enough to use.</p>
+  <figure class="wide">
+    <img src="media/bodies.png" width="1680" height="1020" loading="lazy" alt="HalfCheetah, Walker and Ant robots, each drawn at 80, 100 and 120 percent size">
+    <div class="sizes"><span>80%</span><span>100%</span><span>120%</span></div>
+    <figcaption>The bodies used in step 1. From top to bottom: HalfCheetah, where the hind leg changes length, Walker, where both legs change, and Ant, where the lower part of every leg changes.</figcaption>
+  </figure>
+  <h3>Step 2: learn to imitate them</h3>
+  <p>The reader and the writer are trained together for 30,000 steps. The model reads a controller, writes its own version, and is corrected when the two would push the motors differently. It also practises going from one robot to another, for example by reading an Ant controller that runs uphill and writing a Walker controller that runs uphill. Controllers for the same task are pushed towards similar codes, even when they come from different robots.</p>
+  <p>This was not enough on its own. On a body size it had not seen, it reached only 32% of the score of a specialist.</p>
+  <h3>Step 3: let it practise</h3>
+  <p>Now the reader is frozen and the writer practises. It writes controllers, they run in simulation, and it is rewarded for how well they do. It is the same kind of reinforcement learning as in step 1, but what gets trained is the model that writes the controllers.</p>
+  <p>It practised on 12 sizes of each robot, between 75% and 125%, for 750 rounds and about 184 million simulated control steps. Nobody trained a controller for most of those sizes, so there was nothing to imitate. I kept all sizes around 90%, and everything above 125%, out of practice so I could test on them.</p>
+</section>
+
 <section id="limits">
-  <h2><span class="n">5</span>What does not work yet</h2>
+  <h2><span class="n">7</span>Known limits</h2>
   <ul class="plain">
-    <li><b>New kinds of robot.</b> On a robot type it never trained on, the best version reached less than 10% of a specialist's score.</li>
-    <li><b>Copying a style.</b> The model writes a good controller for the task, but it does not copy how one particular controller moves.</li>
-    <li><b>The Ant.</b> Copying from a nearby size is still better there.</li>
-    <li><b>Growing other robots while they run.</b> When I grow the Walker's legs in the same way, it falls in about half of the runs or more.</li>
-    <li><b>Very long legs.</b> The HalfCheetah demo breaks at around 160%.</li>
-    <li><b>The real world.</b> Everything here is in simulation. The HalfCheetah and the Walker can only move in a flat plane, so they cannot fall sideways. The film draws each HalfCheetah leg as a left and right pair.</li>
+    <li><b>It is all in simulation.</b> Nothing has run on a real robot. HalfCheetah and Walker can only move in a flat plane, so they cannot fall sideways. The films draw each HalfCheetah leg as a left and right pair.</li>
+    <li><b>Very long legs.</b> The growing demo breaks at around 160%.</li>
+    <li><b>The Ant.</b> Copying from a nearby size still beats the model.</li>
+    <li><b>New robots and styles.</b> These are steps four and five above, and neither works yet.</li>
   </ul>
 </section>
 
-<section id="now">
-  <h2><span class="n">6</span>What I am doing now</h2>
-  <p>The next question is whether the model can carry a way of moving from one robot to another, and not just the task.</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Goal</th><th>Status</th></tr></thead>
-    <tbody>
-    <tr><td>Write controllers for body sizes it never saw</td><td><span class="status done">Works on two of three robots</span></td></tr>
-    <tr><td>Keep running while the body changes</td><td><span class="status done">Works on HalfCheetah</span></td></tr>
-    <tr><td>Train controllers with clearly different styles</td><td><span class="status work">Training now</span></td></tr>
-    <tr><td>Carry one robot's style over to another</td><td><span class="status no">Not working yet</span></td></tr>
-    <tr><td>Write controllers for new kinds of robot</td><td><span class="status no">Not working yet</span></td></tr>
-    </tbody></table></div>
-</section>
-
 <section id="run">
-  <h2><span class="n">7</span>Run it yourself</h2>
+  <h2><span class="n">8</span>Run it yourself</h2>
   <p>The trained model is in the repository. The demo needs no graphics card and takes a few seconds on a laptop, after the install.</p>
 <pre><code>git clone https://github.com/TarunTomar122/growing-legs
 cd growing-legs
@@ -232,7 +250,7 @@ uv run python demo/grow_legs.py</code></pre>
 </section>
 
 <section id="updates">
-  <h2><span class="n">8</span>Latest updates</h2>
+  <h2><span class="n">9</span>Latest updates</h2>
   <ul class="updates">
 <!-- updates -->
     <li><time datetime="2026-12-16">16 Dec 2026</time><h3>Now training 72 controllers that move in different styles</h3><p>To copy how a robot moves, I first need controllers that clearly move differently at the same speed: leaning forward or back, long or short steps, feet high or low. A check on the first 12 passed, and all 12 moved at 88% to 116% of the speed I asked for. Their styles did not clearly follow what I asked for yet. The full set of 72 will show whether the styles really separate.</p></li>
@@ -250,7 +268,7 @@ uv run python demo/grow_legs.py</code></pre>
     <li><time datetime="2026-12-10">10 Dec 2026</time><h3>First controllers: 72 robot arms</h3><p>I trained 72 small controllers for two robot arms, from soft to stiff, as a first test of whether one model can read and write many controllers.</p></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><h3>Day 1: can a model read and write the brains of other models?</h3><p>This began with <a href="https://github.com/weightspacelabs/theta">Theta</a>, a model by WeightSpace Labs that compresses the weights of other models. I used it to <a href="https://github.com/TarunTomar122/theta-aesthetic-explorer">change an image model's style</a> by editing only its weights. Then I wondered whether the same idea could work for robots: one model that reads a controller and writes a new one for a different body.</p></li><!-- /updates -->
   </ul>
-  <div class="pager" hidden><button type="button" id="newer">Newer</button><span id="where" aria-live="polite"></span><button type="button" id="older">Older</button></div>
+  <div class="pager" hidden><button type="button" id="newer">Newer</button><span id="pageno" aria-live="polite"></span><button type="button" id="older">Older</button></div>
 </section>
 
 <footer>
@@ -264,7 +282,7 @@ uv run python demo/grow_legs.py</code></pre>
   const $ = id => document.getElementById(id); let page = 0;
   const show = () => {
     items.forEach((li, i) => li.hidden = Math.floor(i / size) !== page);
-    $('where').textContent = `Page ${page + 1} of ${pages}`;
+    $("pageno").textContent = `Page ${page + 1} of ${pages}`;
     $('newer').disabled = page === 0; $('older').disabled = page === pages - 1;
   };
   const go = d => { page += d; show(); $('updates').scrollIntoView(); };
