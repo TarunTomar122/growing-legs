@@ -147,23 +147,23 @@ footer{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--border);fon
 
 <section id="where">
   <h2><span class="n">2</span>Where it is now</h2>
-  <p>I split the goal into five steps, from easy to hard. The first three work, at least on some robots. I am on step four.</p>
+  <p>I split the goal into five steps, from easy to hard. The first three work, at least on some robots. Step four is on hold, and I am working on step five.</p>
   <ol class="road">
     <li class="done"><div><h3>Robots it has trained on</h3><span class="status done">Works</span></div><p>On three robots, the controllers it writes score as well as specialists trained for each task.</p></li>
     <li class="done"><div><h3>The same robot in a new size</h3><span class="status done">Works on two of three robots</span></div><p>On sizes it never practised on, it scores 113% and 94% of a specialist trained for exactly that size. On the four-legged Ant, copying a controller from a nearby size is still better.</p></li>
     <li class="done"><div><h3>A body that changes while it runs</h3><span class="status done">Works on one robot</span></div><p>This is the video at the top. It works on HalfCheetah. The Walker still falls in about half of the runs or more.</p></li>
-    <li class="here"><div><h3>Keeping the way a robot moves</h3><span class="status work">I am here</span></div><p>The model writes a good runner, but it loses what was special about the one it read. Two robots can run at the same speed and still move very differently, and I want that to carry over. My first two attempts at this did not work.</p></li>
-    <li><div><h3>A kind of robot it has never seen</h3><span class="status no">Does not work yet</span></div><p>This is the big one. The best version so far reached less than 10% of a specialist's score.</p></li>
+    <li><div><h3>Keeping the way a robot moves</h3><span class="status no">Does not work yet</span></div><p>The model writes a good runner, but it loses what was special about the one it read. Two robots can run at the same speed and still move very differently, and I want that to carry over. My first two attempts at this did not work.</p></li>
+    <li class="here"><div><h3>A kind of robot it has never seen</h3><span class="status work">I am here</span></div><p>This is the big one. The best version so far reached less than 10% of a specialist's score.</p></li>
   </ol>
 </section>
 
 <section id="now">
   <h2><span class="n">3</span>What I am trying right now</h2>
-  <p><b>The question:</b> can the model carry a way of moving from one robot to another, and not just the task?</p>
-  <p><b>What I already tried:</b> working out how a robot moves from the numbers inside its controller. It did not work. I set the pass mark at 0.20 before the test, and it scored 0.08.</p>
-  <p><b>What I just finished:</b> to test this properly, I need controllers that clearly move differently. I trained 72 of them on three robots, in matched pairs. The two in a pair were asked for the same speed and height, but for a different lean, different steps and a different foot height.</p>
-  <p><b>What happened:</b> it did not work on any of the three robots. Most controllers ran at the speed I asked for, 63 of 72. The styles did not separate. In only 14 of 72 comparisons was the difference in the direction I asked for and clearly bigger than the difference between two training runs with the same request. The full numbers are <a href="https://github.com/TarunTomar122/growing-legs/blob/main/results/style_pilot_72_controllers.txt">here</a>.</p>
-  <p><b>What comes next:</b> without controllers that move in clearly different ways, I cannot test whether the model carries a style to another robot. So that test is on hold while I decide what to try next.</p>
+  <p><b>The question:</b> can the model write a controller for a kind of robot it has never seen?</p>
+  <p><b>Why it failed before:</b> the model had only practised on a few kinds of body, and it had too little practice on each one. Even on the robots it trained on, its scores were still rising when training stopped.</p>
+  <p><b>What I am building now:</b> a generator that makes many different robot bodies, with two to six legs and different joints, lengths and weights. One controller that understands body structure will practise on all of them. Then I will train the model to turn what that controller learned into separate controllers, one for each body. Published work on simulated robots found that this order works much better than training the writing model directly, which is what I did before.</p>
+  <p><b>How I will know:</b> I will train on 6, 12 and 24 kinds of body, with the same practice for each kind, and test on kinds that were left out. If the score on the new kinds rises with more bodies, I will go bigger. If it stays flat, more bodies are not the answer.</p>
+  <p><b>What is on hold:</b> copying a robot's style of moving. I trained 72 controllers to move in different styles, and the styles did not separate. Only 14 of 72 comparisons showed a clear difference in the right direction. The full numbers are <a href="https://github.com/TarunTomar122/growing-legs/blob/main/results/style_pilot_72_controllers.txt">here</a>.</p>
 </section>
 
 <section id="results">
@@ -265,6 +265,7 @@ uv run python demo/grow_legs.py</code></pre>
   <h2><span class="n">9</span>Latest updates</h2>
   <ul class="updates">
 <!-- updates -->
+    <li><time datetime="2026-12-16">16 Dec 2026</time><h3>New plan: practise on many more kinds of robot</h3><p>The big goal needs a model that works on robots it has never seen, and so far it got less than 10% of a specialist's score on those. I went back through the training records. The model had practised on only a few kinds of body, with too little practice on each. The new plan is to generate many different bodies, train one controller that understands body structure on all of them, and then train the model to write separate controllers from it. I will compare 6, 12 and 24 kinds of body and test on kinds that were left out.</p></li>
     <li><time datetime="2026-12-16">16 Dec 2026</time><h3>The 72 controllers did not learn different styles</h3><p>The training finished, and it failed the test I had set on all three robots. Most of the controllers ran at the speed I asked for, 63 of 72. Their lean, steps and foot height mostly did not follow what I asked for. I made 72 comparisons between pairs, and only 14 showed a difference in the right direction that was clearly bigger than the difference between two training runs with the same request. I need controllers with clearly different styles before I can test whether the model carries a style to another robot, so that test is on hold.</p></li>
     <li><time datetime="2026-12-16">16 Dec 2026</time><h3>Now training 72 controllers that move in different styles</h3><p>To copy how a robot moves, I first need controllers that clearly move differently at the same speed: leaning forward or back, long or short steps, feet high or low. A check on the first 12 passed, and all 12 moved at 88% to 116% of the speed I asked for. Their styles did not clearly follow what I asked for yet. The full set of 72 will show whether the styles really separate.</p></li>
     <li><time datetime="2026-12-16">16 Dec 2026</time><h3>A robot that grows while it runs</h3><p>I made a HalfCheetah's hind legs grow from 60% to 140% of their normal length while it sprinted. The model wrote a new controller at every 1% of length. Over 16 runs, the robot with rewritten controllers never fell, and the robot that kept its first controller fell or got stuck every time. You can run this yourself with <code>python demo/grow_legs.py</code>.</p></li>

@@ -2,6 +2,9 @@
 
 Newest first. The list on the [project page](https://taruntomar122.github.io/growing-legs/#updates) is built from this file with `python docs/build_updates.py`.
 
+## 2026-12-16 | New plan: practise on many more kinds of robot
+The big goal needs a model that works on robots it has never seen, and so far it got less than 10% of a specialist's score on those. I went back through the training records. The model had practised on only a few kinds of body, with too little practice on each. The new plan is to generate many different bodies, train one controller that understands body structure on all of them, and then train the model to write separate controllers from it. I will compare 6, 12 and 24 kinds of body and test on kinds that were left out.
+
 ## 2026-12-16 | The 72 controllers did not learn different styles
 The training finished, and it failed the test I had set on all three robots. Most of the controllers ran at the speed I asked for, 63 of 72. Their lean, steps and foot height mostly did not follow what I asked for. I made 72 comparisons between pairs, and only 14 showed a difference in the right direction that was clearly bigger than the difference between two training runs with the same request. I need controllers with clearly different styles before I can test whether the model carries a style to another robot, so that test is on hold.
 

@@ -21,13 +21,14 @@ same thing, in the same way, with no new training. I split that into five steps,
 | 1. Robots it has trained on | ✅ Works. It scores as well as specialists trained for each task. |
 | 2. The same robot in a new size | ✅ Works on HalfCheetah and Walker. On Ant, copying is still better. |
 | 3. A body that changes while it runs | ✅ Works on HalfCheetah. The Walker still falls in about half of the runs or more. |
-| 4. Keeping the way a robot moves | 🔄 **I am here.** It writes a good runner, but loses what was special about the one it read. |
-| 5. A kind of robot it has never seen | ❌ Does not work yet. The best version reached less than 10% of a specialist's score. |
+| 4. Keeping the way a robot moves | ❌ Does not work yet, and it is on hold. It writes a good runner, but loses what was special about the one it read. |
+| 5. A kind of robot it has never seen | 🔄 **I am here.** It does not work yet. The best version reached less than 10% of a specialist's score. |
 
-**What I am trying right now:** I want the model to carry a style of moving to another robot. For that I need controllers that
-clearly move differently, so I trained 72 in matched pairs. It did not work on any of the three robots. Most ran at the speed I
-asked for (63 of 72), but only 14 of 72 style comparisons showed a clear difference in the right direction
-([full numbers](results/style_pilot_72_controllers.txt)). The style test is on hold while I decide what to try next.
+**What I am trying right now:** making it work on kinds of robot it has never seen. I am building a generator for many different
+bodies. One controller that understands body structure will practise on 6, 12 or 24 kinds of body, and I will test it on kinds that
+were left out. If more kinds help, I will go bigger and then train the model to write separate controllers from it. Copying a style
+of moving is on hold, because my 72 test controllers did not learn clearly different styles
+([full numbers](results/style_pilot_72_controllers.txt)).
 
 ## Best result so far
 
