@@ -216,10 +216,21 @@ footer{margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--border);fon
   <p>Training has three steps. All of it happens in a physics simulator called MuJoCo.</p>
   <h3>Step 1: train normal controllers to learn from</h3>
   <p>I trained controllers the usual way, with reinforcement learning. There are three robots, three sizes of each, and six tasks: normal running, running on ice, running on a floor with high grip, running uphill, running backwards and saving energy. Each was trained twice from a different random start, which makes 108. Of those, 103 were good enough to use.</p>
-  <figure class="wide">
-    <img src="media/bodies.png" width="1680" height="1020" loading="lazy" alt="HalfCheetah, Walker and Ant robots, each drawn at 80, 100 and 120 percent size">
+  <p>These are the bodies, in all three sizes. The glowing parts are what gets longer. Every robot here runs with a controller that the finished model wrote for that body. All nine were written from the same starting point, which is one HalfCheetah controller. The videos are slowed down so you can see the steps, and the end of each clip is blended so that it loops.</p>
+  <figure class="wide body">
+    <h4>HalfCheetah <span>The hind legs change length.</span></h4>
+    <video src="media/halfcheetah.mp4" poster="media/halfcheetah.jpg" width="1920" height="398" autoplay muted loop playsinline preload="metadata" aria-label="HalfCheetah running at 80, 100 and 120 percent size"></video>
     <div class="sizes"><span>80%</span><span>100%</span><span>120%</span></div>
-    <figcaption>The bodies used in step 1. From top to bottom: HalfCheetah, where the hind leg changes length, Walker, where both legs change, and Ant, where the lower part of every leg changes.</figcaption>
+  </figure>
+  <figure class="wide body">
+    <h4>Walker <span>Both legs change length.</span></h4>
+    <video src="media/walker.mp4" poster="media/walker.jpg" width="1920" height="398" autoplay muted loop playsinline preload="metadata" aria-label="Walker running at 80, 100 and 120 percent size"></video>
+    <div class="sizes"><span>80%</span><span>100%</span><span>120%</span></div>
+  </figure>
+  <figure class="wide body">
+    <h4>Ant <span>The lower part of every leg changes length.</span></h4>
+    <video src="media/ant.mp4" poster="media/ant.jpg" width="1920" height="398" autoplay muted loop playsinline preload="metadata" aria-label="Ant running at 80, 100 and 120 percent size"></video>
+    <div class="sizes"><span>80%</span><span>100%</span><span>120%</span></div>
   </figure>
   <h3>Step 2: learn to imitate them</h3>
   <p>The reader and the writer are trained together for 30,000 steps. The model reads a controller, writes its own version, and is corrected when the two would push the motors differently. It also practises going from one robot to another, for example by reading an Ant controller that runs uphill and writing a Walker controller that runs uphill. Controllers for the same task are pushed towards similar codes, even when they come from different robots.</p>
