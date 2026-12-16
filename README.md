@@ -24,9 +24,10 @@ same thing, in the same way, with no new training. I split that into five steps,
 | 4. Keeping the way a robot moves | 🔄 **I am here.** It writes a good runner, but loses what was special about the one it read. |
 | 5. A kind of robot it has never seen | ❌ Does not work yet. The best version reached less than 10% of a specialist's score. |
 
-**What I am trying right now:** I am training 72 controllers in matched pairs. The two in a pair run at the same speed but
-should move in different styles. If the styles really separate, the next test is whether the model can carry one of them to
-another robot.
+**What I am trying right now:** I want the model to carry a style of moving to another robot. For that I need controllers that
+clearly move differently, so I trained 72 in matched pairs. It did not work on any of the three robots. Most ran at the speed I
+asked for (63 of 72), but only 14 of 72 style comparisons showed a clear difference in the right direction
+([full numbers](results/style_pilot_72_controllers.txt)). The style test is on hold while I decide what to try next.
 
 ## Best result so far
 

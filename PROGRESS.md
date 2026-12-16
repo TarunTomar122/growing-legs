@@ -2,6 +2,9 @@
 
 Newest first. The list on the [project page](https://taruntomar122.github.io/growing-legs/#updates) is built from this file with `python docs/build_updates.py`.
 
+## 2026-12-16 | The 72 controllers did not learn different styles
+The training finished, and it failed the test I had set on all three robots. Most of the controllers ran at the speed I asked for, 63 of 72. Their lean, steps and foot height mostly did not follow what I asked for. I made 72 comparisons between pairs, and only 14 showed a difference in the right direction that was clearly bigger than the difference between two training runs with the same request. I need controllers with clearly different styles before I can test whether the model carries a style to another robot, so that test is on hold.
+
 ## 2026-12-16 | Now training 72 controllers that move in different styles
 To copy how a robot moves, I first need controllers that clearly move differently at the same speed: leaning forward or back, long or short steps, feet high or low. A check on the first 12 passed, and all 12 moved at 88% to 116% of the speed I asked for. Their styles did not clearly follow what I asked for yet. The full set of 72 will show whether the styles really separate.
 
