@@ -1,0 +1,116 @@
+multibody_fae step 750, 16 paired resets, encoder input full, z_res_prior in every split
+trained on ant__s080, ant__s100, ant__s120, halfcheetah__s080, halfcheetah__s100, halfcheetah__s120, walker__s080, walker__s100, walker__s120
+all evaluated splits: planned_target_teachers 144, missing_target_teachers 0, unqualified_target_teachers 7
+  dev_shape, unqualified: halfcheetah__s090__economical__s1, walker__s090__economical__s1
+  train_shape, unqualified: ant__s080__economical__s1, halfcheetah__s080__economical__s1, halfcheetah__s120__economical__s0, halfcheetah__s120__economical__s1, walker__s080__economical__s1
+
+dev_shape: ant__s090, halfcheetah__s090, walker__s090
+  recovery = (condition - zero) / (teacher - zero); retrieved, source: deployable copies; ORACLE: copy chosen by the regime label
+  group                                     n       true      wrong       mean       zero  retrieved     source     ORACLE
+  dev_shape                               309       113%         9%        57%         0%        80%        19%        79%  recovery
+  dev_shape/ant                           103        76%        -4%        32%         0%        84%        15%        83%  recovery
+  dev_shape/ant/cross_family               68        76%        -7%        31%         0%        84%        -7%        83%  recovery
+  dev_shape/ant/same_family                35        76%         3%        33%         0%        83%        60%        83%  recovery
+  dev_shape/cross_family                  206       114%         9%        57%         0%        81%        -4%        79%  recovery
+  dev_shape/halfcheetah                   103       135%         9%        71%         0%        67%        13%        65%  recovery
+  dev_shape/halfcheetah/cross_family       70       137%         9%        71%         0%        69%        -5%        65%  recovery
+  dev_shape/halfcheetah/same_family        33       131%        11%        69%         0%        65%        48%        63%  recovery
+  dev_shape/same_family                   103       112%        10%        57%         0%        78%        63%        78%  recovery
+  dev_shape/walker                        103       121%        24%        64%         0%        94%        31%        96%  recovery
+  dev_shape/walker/cross_family            68       120%        28%        64%         0%        95%         2%        96%  recovery
+  dev_shape/walker/same_family             35       122%        16%        65%         0%        93%        90%        96%  recovery
+  dev_shape                               309       0.97       0.86       0.89       0.68       0.94       0.72       0.95  survival, teacher 0.97
+  dev_shape/ant                           103       0.92       0.78       0.82       0.95       0.90       0.77       0.91  survival, teacher 0.95
+  dev_shape/ant/cross_family               68       0.93       0.78       0.82       0.95       0.91       0.72       0.91  survival, teacher 0.95
+  dev_shape/ant/same_family                35       0.92       0.78       0.82       0.96       0.90       0.89       0.91  survival, teacher 0.95
+  dev_shape/cross_family                  206       0.97       0.86       0.89       0.68       0.95       0.62       0.95  survival, teacher 0.97
+  dev_shape/halfcheetah                   103       1.00       0.98       1.00       1.00       0.94       0.97       0.94  survival, teacher 0.95
+  dev_shape/halfcheetah/cross_family       70       1.00       0.97       1.00       1.00       0.94       0.99       0.94  survival, teacher 0.95
+  dev_shape/halfcheetah/same_family        33       1.00       0.99       1.00       1.00       0.94       0.92       0.94  survival, teacher 0.97
+  dev_shape/same_family                   103       0.97       0.86       0.89       0.67       0.94       0.92       0.95  survival, teacher 0.97
+  dev_shape/walker                        103       0.98       0.80       0.86       0.07       0.99       0.41       0.99  survival, teacher 1.00
+  dev_shape/walker/cross_family            68       0.98       0.81       0.85       0.07       0.99       0.13       0.99  survival, teacher 1.00
+  dev_shape/walker/same_family             35       0.99       0.80       0.86       0.07       0.99       0.95       0.99  survival, teacher 1.00
+  dev_shape                               309     +5.206     +1.042     +2.947     +0.666     +3.868     +1.412     +3.831  score, teacher +4.672
+  dev_shape/ant                           103     +3.722     +0.806     +2.095     +0.946     +3.993     +1.500     +3.976  score, teacher +4.592
+  dev_shape/ant/cross_family               68     +3.748     +0.683     +2.085     +0.945     +4.027     +0.674     +4.001  score, teacher +4.621
+  dev_shape/ant/same_family                35     +3.671     +1.043     +2.115     +0.947     +3.927     +3.103     +3.929  score, teacher +4.533
+  dev_shape/cross_family                  206     +5.230     +1.040     +2.947     +0.669     +3.895     +0.516     +3.842  score, teacher +4.669
+  dev_shape/halfcheetah                   103     +7.772     +1.472     +4.529     +0.997     +4.373     +1.629     +4.224  score, teacher +6.000
+  dev_shape/halfcheetah/cross_family       70     +7.733     +1.437     +4.491     +0.997     +4.362     +0.754     +4.198  score, teacher +5.900
+  dev_shape/halfcheetah/same_family        33     +7.853     +1.547     +4.611     +0.997     +4.398     +3.484     +4.280  score, teacher +6.211
+  dev_shape/same_family                   103     +5.160     +1.045     +2.948     +0.660     +3.813     +3.204     +3.811  score, teacher +4.678
+  dev_shape/walker                        103     +4.126     +0.847     +2.217     +0.056     +3.237     +1.108     +3.294  score, teacher +3.424
+  dev_shape/walker/cross_family            68     +4.134     +0.989     +2.219     +0.056     +3.283     +0.113     +3.316  score, teacher +3.448
+  dev_shape/walker/same_family             35     +4.110     +0.573     +2.214     +0.056     +3.148     +3.042     +3.250  score, teacher +3.378
+  paired score differences [95% CI]
+  dev_shape                              true - wrong +4.065 [+2.453, +6.265]  true - mean +2.164 [+0.528, +5.044]  true - retrieved copy +1.322 [+0.637, +2.011]  true - source copy +3.721 [+2.837, +4.599]  true - best deployable copy (retrieved) +33.4 points  true - ORACLE +1.366 [+0.754, +1.995]
+  dev_shape/ant                          true - wrong +2.823 [+1.624, +4.335]  true - mean +1.538 [+0.206, +3.533]  true - retrieved copy -0.204 [-0.759, +0.434]  true - source copy +2.195 [+1.679, +2.657]  true - best deployable copy (retrieved) -7.4 points  true - ORACLE -0.190 [-0.709, +0.407]
+  dev_shape/ant/cross_family             true - wrong +2.975 [+1.692, +4.697]  true - mean +1.556 [+0.227, +3.593]  true - retrieved copy -0.196 [-0.746, +0.450]  true - source copy +3.005 [+2.273, +3.680]  true - best deployable copy (retrieved) -7.6 points  true - ORACLE -0.173 [-0.689, +0.437]
+  dev_shape/ant/same_family              true - wrong +2.554 [+1.282, +3.804]  true - mean +1.504 [+0.182, +3.483]  true - retrieved copy -0.217 [-0.782, +0.429]  true - source copy +0.589 [+0.127, +1.082]  true - best deployable copy (retrieved) -7.1 points  true - ORACLE -0.221 [-0.747, +0.388]
+  dev_shape/cross_family                 true - wrong +4.087 [+2.407, +6.283]  true - mean +2.190 [+0.568, +5.034]  true - retrieved copy +1.315 [+0.580, +2.049]  true - source copy +4.618 [+3.577, +5.616]  true - best deployable copy (retrieved) +33.4 points  true - ORACLE +1.379 [+0.769, +1.995]
+  dev_shape/halfcheetah                  true - wrong +6.192 [+3.508, +9.873]  true - mean +3.144 [+0.700, +7.735]  true - retrieved copy +3.265 [+1.782, +4.808]  true - source copy +6.004 [+4.624, +7.355]  true - best deployable copy (retrieved) +67.9 points  true - ORACLE +3.438 [+2.144, +4.803]
+  dev_shape/halfcheetah/cross_family     true - wrong +6.223 [+3.213, +9.864]  true - mean +3.184 [+0.721, +7.770]  true - retrieved copy +3.290 [+1.614, +4.922]  true - source copy +6.886 [+5.369, +8.268]  true - best deployable copy (retrieved) +68.8 points  true - ORACLE +3.469 [+2.137, +4.828]
+  dev_shape/halfcheetah/same_family      true - wrong +6.206 [+3.705, +9.864]  true - mean +3.063 [+0.623, +7.662]  true - retrieved copy +3.238 [+1.937, +4.543]  true - source copy +4.129 [+2.728, +5.555]  true - best deployable copy (retrieved) +66.3 points  true - ORACLE +3.379 [+2.098, +4.701]
+  dev_shape/same_family                  true - wrong +4.021 [+2.527, +6.147]  true - mean +2.112 [+0.456, +4.956]  true - retrieved copy +1.336 [+0.749, +1.932]  true - source copy +1.927 [+1.287, +2.580]  true - best deployable copy (retrieved) +33.5 points  true - ORACLE +1.342 [+0.726, +1.952]
+  dev_shape/walker                       true - wrong +3.180 [+2.058, +4.516]  true - mean +1.811 [+0.340, +3.890]  true - retrieved copy +0.904 [+0.147, +1.533]  true - source copy +2.963 [+2.148, +3.821]  true - best deployable copy (retrieved) +26.4 points  true - ORACLE +0.851 [+0.081, +1.495]
+  dev_shape/walker/cross_family          true - wrong +2.993 [+1.694, +4.424]  true - mean +1.796 [+0.310, +3.877]  true - retrieved copy +0.871 [+0.076, +1.522]  true - source copy +3.920 [+2.897, +4.917]  true - best deployable copy (retrieved) +25.1 points  true - ORACLE +0.841 [+0.042, +1.497]
+  dev_shape/walker/same_family           true - wrong +3.504 [+2.148, +5.093]  true - mean +1.838 [+0.346, +3.952]  true - retrieved copy +0.970 [+0.205, +1.570]  true - source copy +1.073 [+0.255, +1.770]  true - best deployable copy (retrieved) +28.9 points  true - ORACLE +0.871 [+0.097, +1.498]
+  port coverage of the copies, observations / actions (retrieved regime correct)
+  dev_shape                              retrieved 100% / 100%  source 83% / 81%  ORACLE 100% / 100%  (100%)
+  dev_shape/ant                          retrieved 100% / 100%  source 66% / 67%  ORACLE 100% / 100%  (100%)
+  dev_shape/ant/cross_family             retrieved 100% / 100%  source 48% / 50%  ORACLE 100% / 100%  (100%)
+  dev_shape/ant/same_family              retrieved 100% / 100%  source 100% / 100%  ORACLE 100% / 100%  (100%)
+  dev_shape/cross_family                 retrieved 100% / 100%  source 75% / 72%  ORACLE 100% / 100%  (100%)
+  dev_shape/halfcheetah                  retrieved 100% / 100%  source 92% / 89%  ORACLE 100% / 100%  (100%)
+  dev_shape/halfcheetah/cross_family     retrieved 100% / 100%  source 88% / 83%  ORACLE 100% / 100%  (100%)
+  dev_shape/halfcheetah/same_family      retrieved 100% / 100%  source 100% / 100%  ORACLE 100% / 100%  (100%)
+  dev_shape/same_family                  retrieved 100% / 100%  source 100% / 100%  ORACLE 100% / 100%  (100%)
+  dev_shape/walker                       retrieved 100% / 100%  source 92% / 89%  ORACLE 100% / 100%  (100%)
+  dev_shape/walker/cross_family          retrieved 100% / 100%  source 88% / 83%  ORACLE 100% / 100%  (100%)
+  dev_shape/walker/same_family           retrieved 100% / 100%  source 100% / 100%  ORACLE 100% / 100%  (100%)
+
+train_shape: ant__s080, ant__s100, ant__s120, halfcheetah__s080, halfcheetah__s100, halfcheetah__s120, walker__s080, walker__s100, walker__s120
+  recovery = (condition - zero) / (teacher - zero); retrieved, source: deployable copies; ORACLE: copy chosen by the regime label
+  group                                     n       true      wrong       mean       zero  retrieved     source     ORACLE
+  train_shape                             103       106%         9%        53%         0%       100%        n/a        n/a  recovery
+  train_shape/ant                          35        73%         5%        32%         0%       101%        n/a        n/a  recovery
+  train_shape/halfcheetah                  33       124%         7%        63%         0%       100%        n/a        n/a  recovery
+  train_shape/walker                       35       116%        18%        60%         0%       100%        n/a        n/a  recovery
+  train_shape                             103       0.97       0.86       0.89       0.67       0.98        n/a        n/a  survival, teacher 0.98
+  train_shape/ant                          35       0.93       0.79       0.84       0.96       0.94        n/a        n/a  survival, teacher 0.94
+  train_shape/halfcheetah                  33       1.00       0.98       1.00       1.00       1.00        n/a        n/a  survival, teacher 1.00
+  train_shape/walker                       35       0.99       0.81       0.83       0.07       0.99        n/a        n/a  survival, teacher 1.00
+  train_shape                             103     +4.909     +1.034     +2.776     +0.662     +4.679        n/a        n/a  score, teacher +4.681
+  train_shape/ant                          35     +3.699     +1.130     +2.157     +0.957     +4.724        n/a        n/a  score, teacher +4.702
+  train_shape/halfcheetah                  33     +7.394     +1.363     +4.276     +0.998     +6.149        n/a        n/a  score, teacher +6.163
+  train_shape/walker                       35     +3.776     +0.628     +1.981     +0.050     +3.250        n/a        n/a  score, teacher +3.261
+  paired score differences [95% CI]
+  train_shape                            true - wrong +3.790 [+2.397, +5.808]  true - mean +2.040 [+0.483, +4.680]  true - retrieved copy +0.270 [-0.170, +0.699]  true - source copy n/a  true - best deployable copy (retrieved) +5.7 points  true - ORACLE n/a
+  train_shape/ant                        true - wrong +2.488 [+1.143, +3.840]  true - mean +1.489 [+0.134, +3.460]  true - retrieved copy -0.978 [-1.648, -0.223]  true - source copy n/a  true - best deployable copy (retrieved) -27.4 points  true - ORACLE n/a
+  train_shape/halfcheetah                true - wrong +5.966 [+3.747, +9.308]  true - mean +2.962 [+0.783, +7.096]  true - retrieved copy +1.268 [+0.898, +1.663]  true - source copy n/a  true - best deployable copy (retrieved) +24.1 points  true - ORACLE n/a
+  train_shape/walker                     true - wrong +3.130 [+1.855, +4.585]  true - mean +1.745 [+0.432, +3.534]  true - retrieved copy +0.547 [-0.183, +1.122]  true - source copy n/a  true - best deployable copy (retrieved) +16.4 points  true - ORACLE n/a
+  port coverage of the copies, observations / actions (retrieved regime correct)
+  train_shape                            retrieved 100% / 100%  (97%)
+  train_shape/ant                        retrieved 100% / 100%  (97%)
+  train_shape/halfcheetah                retrieved 100% / 100%  (97%)
+  train_shape/walker                     retrieved 100% / 100%  (97%)
+
+Step 2B gates
+  heldout_shapes: GO  (planned_target_teachers 36, missing_target_teachers 0, unqualified_target_teachers 2)
+    recovery                                          +1.133  needs >= 0.60  pass
+    points_over_best_deployable_copy                  +0.334  needs >= 0.10  pass
+    true_minus_copy_retrieved_ci_low                  +0.637  needs > 0.00  pass
+    true_minus_copy_source_ci_low                     +2.837  needs > 0.00  pass
+    same_family_true_minus_best_deployable_copy       +1.336  needs > 0.00  pass
+    same_family_true_minus_copy_retrieved_ci_low      +0.749  needs > 0.00  pass
+    same_family_true_minus_copy_source_ci_low         +1.287  needs > 0.00  pass
+    cross_family_true_minus_best_deployable_copy      +1.315  needs > 0.00  pass
+    cross_family_true_minus_copy_retrieved_ci_low     +0.580  needs > 0.00  pass
+    cross_family_true_minus_copy_source_ci_low        +3.577  needs > 0.00  pass
+    ant_true_minus_wrong_ci_low                       +1.624  needs > 0.00  pass
+    ant_true_minus_mean_ci_low                        +0.206  needs > 0.00  pass
+    halfcheetah_true_minus_wrong_ci_low               +3.508  needs > 0.00  pass
+    halfcheetah_true_minus_mean_ci_low                +0.700  needs > 0.00  pass
+    walker_true_minus_wrong_ci_low                    +2.058  needs > 0.00  pass
+    walker_true_minus_mean_ci_low                     +0.340  needs > 0.00  pass

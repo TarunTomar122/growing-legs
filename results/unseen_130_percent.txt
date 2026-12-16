@@ -1,0 +1,89 @@
+E0: extrapolation to 1.30, multibody_v3_rl step 750, 16 paired resets, 10000 bootstrap draws
+runs/mb-v3-66c287b/continuous-s0/ckpt_step_750.json
+trained on 45 bodies, multipliers 0.75 to 1.25; 103 sources, 309 cells on ant__s130, halfcheetah__s130, walker__s130
+1.30 teachers: planned 36, missing 0, not qualified 2
+  unqualified: halfcheetah__s130__economical__s0, halfcheetah__s130__economical__s1
+
+recovery = sum (arm - zero) / sum (teacher - zero) over cells with a qualified teacher; return = mean reward per control step
+copy_source_120 and oracle_120 exist on n cells only
+
+pooled: 309 cells, 13 with an unqualified and 0 without a teacher; retrieved regime correct 96%
+  arm                     n  recovery  (all teachers)  survival   return   true - arm [95% CI]
+  true                  309     94.4%           98.0%      0.95   +4.120
+  wrong                 309      9.4%            7.7%      0.83   +0.946   +3.109 [+2.004, +4.639]
+  mean                  309     44.8%           44.3%      0.85   +2.233   +1.845 [+0.673, +3.830]
+  copy_retrieved_120    309     73.3%           70.3%      0.91   +3.147   +1.038 [+0.253, +1.761]
+  copy_source           309     10.8%           10.4%      0.65   +1.043   +3.027 [+2.487, +3.554]
+  copy_source_120        34     73.7%           73.7%      0.92   +3.301   +0.749 [+0.031, +1.287]
+  oracle_120            296     73.4%           73.4%      0.92   +3.365   +0.778 [+0.060, +1.305]
+  teacher               309                                0.97   +4.189
+  zero                  309                                0.68   +0.677
+
+same_family: 103 cells, 3 with an unqualified and 0 without a teacher; retrieved regime correct 97%
+  arm                     n  recovery  (all teachers)  survival   return   true - arm [95% CI]
+  true                  103     93.7%           96.2%      0.95   +4.064
+  wrong                 103      9.0%            7.5%      0.82   +0.934   +3.053 [+1.960, +4.551]
+  mean                  103     45.9%           45.6%      0.85   +2.278   +1.729 [+0.549, +3.747]
+  copy_retrieved_120    103     70.7%           69.4%      0.89   +3.119   +0.976 [+0.223, +1.525]
+  copy_source           103     39.5%           39.4%      0.78   +2.059   +1.981 [+1.358, +2.529]
+  copy_source_120        34     73.7%           73.7%      0.92   +3.301   +0.749 [+0.044, +1.298]
+  oracle_120            100     73.5%           73.5%      0.92   +3.338   +0.739 [+0.034, +1.271]
+  teacher               103                                0.97   +4.197
+  zero                  103                                0.68   +0.671
+
+cross_family: 206 cells, 10 with an unqualified and 0 without a teacher; retrieved regime correct 95%
+  arm                     n  recovery  (all teachers)  survival   return   true - arm [95% CI]
+  true                  206     94.7%           99.0%      0.95   +4.148
+  wrong                 206      9.6%            7.7%      0.83   +0.952   +3.138 [+1.967, +4.731]
+  mean                  206     44.2%           43.7%      0.84   +2.211   +1.902 [+0.720, +3.901]
+  copy_retrieved_120    206     74.7%           70.8%      0.92   +3.161   +1.069 [+0.212, +1.924]
+  copy_source           206     -3.6%           -4.1%      0.58   +0.536   +3.550 [+2.923, +4.135]
+  copy_source_120         0       n/a             n/a       n/a      n/a   n/a
+  oracle_120            196     73.3%           73.3%      0.92   +3.379   +0.799 [+0.088, +1.334]
+  teacher               206                                0.97   +4.185
+  zero                  206                                0.69   +0.680
+
+ant: 103 cells, 0 with an unqualified and 0 without a teacher; retrieved regime correct 100%
+  arm                     n  recovery  (all teachers)  survival   return   true - arm [95% CI]
+  true                  103     68.5%           68.5%      0.92   +3.631
+  wrong                 103     -0.6%           -0.6%      0.78   +0.952   +2.567 [+1.347, +4.005]
+  mean                  103     29.8%           29.8%      0.86   +2.131   +1.407 [+0.096, +3.245]
+  copy_retrieved_120    103     85.9%           85.9%      0.94   +4.310   -0.610 [-1.394, +0.148]
+  copy_source           103      9.7%            9.7%      0.74   +1.351   +2.248 [+1.783, +2.721]
+  copy_source_120        12     85.6%           85.6%      0.94   +4.163   -0.609 [-1.380, +0.132]
+  oracle_120            103     85.1%           85.1%      0.94   +4.276   -0.578 [-1.363, +0.161]
+  teacher               103                                0.94   +4.856
+  zero                  103                                0.98   +0.975
+
+walker: 103 cells, 0 with an unqualified and 0 without a teacher; retrieved regime correct 100%
+  arm                     n  recovery  (all teachers)  survival   return   true - arm [95% CI]
+  true                  103    101.4%          101.4%      0.93   +2.803
+  wrong                 103     22.6%           22.6%      0.73   +0.665   +2.081 [+1.390, +2.868]
+  mean                  103     42.6%           42.6%      0.68   +1.207   +1.532 [+0.780, +2.499]
+  copy_retrieved_120    103    103.4%          103.4%      0.98   +2.856   -0.014 [-0.624, +0.505]
+  copy_source           103     25.3%           25.3%      0.37   +0.736   +2.035 [+1.567, +2.533]
+  copy_source_120        12    104.9%          104.9%      0.98   +2.812   -0.054 [-0.689, +0.503]
+  oracle_120            103    105.0%          105.0%      0.98   +2.901   -0.055 [-0.683, +0.441]
+  teacher               103                                0.99   +2.765
+  zero                  103                                0.07   +0.050
+
+halfcheetah: 103 cells, 13 with an unqualified and 0 without a teacher; retrieved regime correct 87%
+  arm                     n  recovery  (all teachers)  survival   return   true - arm [95% CI]
+  true                  103    114.8%          124.9%      1.00   +5.926
+  wrong                 103     10.1%            5.5%      0.97   +1.221   +4.680 [+2.882, +7.321]
+  mean                  103     60.8%           59.8%      1.00   +3.362   +2.595 [+0.320, +5.981]
+  copy_retrieved_120    103     40.7%           32.2%      0.81   +2.274   +3.737 [+2.602, +4.733]
+  copy_source           103      2.1%            1.0%      0.83   +1.043   +4.798 [+4.006, +5.482]
+  copy_source_120        10     40.5%           40.5%      0.81   +2.853   +3.319 [+2.096, +4.292]
+  oracle_120             90     40.5%           40.5%      0.81   +2.853   +3.398 [+2.202, +4.355]
+  teacher               103                                0.97   +4.947
+  zero                  103                                1.00   +1.006
+
+E0 gate: PASS
+  pooled_recovery                                       +0.944  needs >= 0.60  pass
+  pooled_true_minus_copy_retrieved_120_ci_low           +0.253  needs > 0      pass
+  pooled_true_minus_copy_source_ci_low                  +2.487  needs > 0      pass
+  pooled_true_minus_wrong_ci_low                        +2.004  needs > 0      pass
+  pooled_true_minus_mean_ci_low                         +0.673  needs > 0      pass
+  same_family_true_minus_copy_retrieved_120_ci_low      +0.223  needs > 0      pass
+  cross_family_true_minus_copy_retrieved_120_ci_low     +0.212  needs > 0      pass
