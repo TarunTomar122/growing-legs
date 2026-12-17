@@ -1,41 +1,36 @@
-# Growing Legs: one model for any robot body
+# Growing Legs
 
-Today a new robot usually needs its own controller, trained from zero. I am trying to build one model that has learned from
-many robots and can write a working controller for a new body straight away.
+**A simulated HalfCheetah kept running in all 16 trials as its hind legs grew from 60% to 140% of normal length.**
+A trained model rewrote the controller as the legs grew. With the starting controller frozen, the robot fell or got stuck in every trial.
 
-**Follow it live: [taruntomar122.github.io/growing-legs](https://taruntomar122.github.io/growing-legs/)**
+[Watch the film](https://taruntomar122.github.io/growing-legs/) · [See the 16 paired trials](results/growing_legs.csv) · [Run the demo](#run-it)
 
 [![The orange robot keeps running while its hind legs grow, and the grey robot falls behind](docs/media/growing-legs.gif)](https://taruntomar122.github.io/growing-legs/)
 
-**What works today.** The hind legs of both robots grow from 60% to 140% of their normal length while they sprint. The orange robot gets a new
-controller from the model at every 1% of length. The grey robot keeps the controller it started with. The movement comes
-from a physics simulation, and the look is added afterwards in Blender.
+## The growing-legs test
 
-## Where it is now (16 Dec 2026)
+Both robots start each pair with the same controller and the same initial state. One second into a ten-second sprint, the
+hind legs start to grow. Over the next three seconds, the model writes new weights for the orange robot as the length changes
+in one-percentage-point increments. The grey robot keeps its initial weights. Neither robot trains during the run.
 
-The goal: give the model any controller and a description of any body. It writes a controller that makes the new body do the
-same thing, in the same way, with no new training. I split that into five steps, from easy to hard.
+| Across 16 paired trials | Orange · rewritten | Grey · frozen |
+|---|---:|---:|
+| Mean distance in 10 seconds | **54.2 m** | 13.9 m |
+| Fell | **0** | 11 |
+| Fell or stopped | **0** | 16 |
 
-| Step | Status |
-|---|---|
-| 1. Robots it has trained on | ✅ Works. It scores as well as specialists trained for each task. |
-| 2. The same robot in a new size | ✅ Works on HalfCheetah and Walker. On Ant, copying is still better. |
-| 3. A body that changes while it runs | ✅ Works on HalfCheetah. The Walker still falls in about half of the runs or more. |
-| 4. Keeping the way a robot moves | ❌ Does not work yet, and it is on hold. It writes a good runner, but loses what was special about the one it read. |
-| 5. A kind of robot it has never seen | 🔄 **I am here.** It does not work yet. The best version reached less than 10% of a specialist's score. |
+The orange robot went farther in every pair. The [demo](demo/grow_legs.py) counts a stop when the robot advances less than
+one metre in the last three seconds. A blank fall time in the [data](results/growing_legs.csv) means the fall rule never triggered.
+MuJoCo simulated the motion. Blender rendered the film.
 
-**What I am trying right now:** making it work on kinds of robot it has never seen. I am building a generator for many different
-bodies. One controller that understands body structure will practise on 6, 12 or 24 kinds of body, and I will test it on kinds that
-were left out. If more kinds help, I will go bigger and then train the model to write separate controllers from it. Copying a style
-of moving is on hold, because my 72 test controllers did not learn clearly different styles
-([full numbers](results/style_pilot_72_controllers.txt)).
+## Where the project ended
 
-## Best result so far
+I stopped work on 17 December 2026. The model adapted to changing proportions within a familiar body design.
+I couldn't reliably transfer an individual controller's gait or generate a working controller for a new kind of robot.
+I stopped the follow-up comparison of 6, 12 and 24 body designs before the first evaluation on unseen designs.
+The [project log](PROGRESS.md) records the experiments, including the [72-controller style test](results/style_pilot_72_controllers.txt).
 
-| | Orange: controller rewritten | Grey: controller frozen |
-|---|---|---|
-| Fell or got stuck | **0 of 16 runs** | 16 of 16 runs |
-| Average distance in 10 s | **54 m** | 14 m |
+## Tests on unseen sizes
 
 I also tested the model on body sizes it never practised on. A score of 100% means as good as a specialist trained for exactly
 that body, and 0% means no better than a robot with its motors off. "Copy" means taking a controller trained for a nearby size.

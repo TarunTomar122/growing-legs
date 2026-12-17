@@ -2,6 +2,11 @@
 
 Newest first. The list on the [project page](https://taruntomar122.github.io/growing-legs/#updates) is built from this file with `python docs/build_updates.py`.
 
+## 2026-12-17 | Final result · HalfCheetah kept running as its legs grew
+I stopped work on Growing Legs. In the [16 paired trials](https://github.com/TarunTomar122/growing-legs/blob/main/results/growing_legs.csv), the simulated HalfCheetah covered 54.2 metres on average with its controller rewritten as it grew, compared with 13.9 metres with its starting controller frozen. It went farther in every pair.
+
+The model adapted to new sizes of a familiar robot. Transferring a specific gait and controlling unfamiliar body designs remain open problems. I stopped the 6, 12 and 24 design comparison before the first evaluation on unseen robots, so it cannot tell us whether more designs helped.
+
 ## 2026-12-16 | New plan: practise on many more kinds of robot
 The big goal needs a model that works on robots it has never seen, and so far it got less than 10% of a specialist's score on those. I went back through the training records. The model had practised on only a few kinds of body, with too little practice on each. The new plan is to generate many different bodies, train one controller that understands body structure on all of them, and then train the model to write separate controllers from it. I will compare 6, 12 and 24 kinds of body and test on kinds that were left out.
 
